@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="RTLeSOGbYejNWUAvZY6GwR">
+<head data-page-node-id="Ns2zBq6j4aiamUzdI4Uspe">
+  <meta charset="UTF-8" data-page-node-id="DJ8opOAPV4nTDLx6wfuZI4">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="XZ89bMeyYFYlAVDCTQEHSb">
+  <title>¡Vamos! 西语消消乐 · Spanish Matching</title>
+  <link rel="stylesheet" href="style.css" data-page-node-id="fzh437YKMP1NCAt9zb7UiQ">
+</head>
+<body data-page-node-id="a4RYu3aheu8gJUBNTJKPwU">
+  <!-- 画布内部逻辑坐标固定为 1100×790（与 game.py 一致），由 CSS 等比缩放自适应窗口 -->
+  <main class="stage" data-page-node-id="Ofjl9yU8FmMln2S79Tn8zB">
+    <canvas id="game" width="1100" height="790" aria-label="¡Vamos! 西语消消乐游戏画面" data-page-node-id="Se4UW920L4pstvYWpNfb5u">
+      您的浏览器不支持 Canvas，请更换现代浏览器后再试。
+    </canvas>
+  </main>
+
+  <footer class="hint" data-page-node-id="MO6gnLBtyBgC0H2IyRcobz">纯静态网页版 · 双击 index.html 即可离线游玩 · 选择主题开始 · 教育版：错词本 / 文化图鉴 / TTS 发音</footer>
+
+  <!-- 数据文件必须先加载：内嵌全局变量，file:// 下无需 fetch，离线可用。
+       顺序固定：words.js（课程词库）→ themes_data.js（文化主题词库）
+                 → gameplay_data.js（词性 / 搭配 / 文化卡）→ game.js（游戏逻辑） -->
+  <script src="words.js"></script>
+  <script src="themes_data.js"></script>
+  <script src="gameplay_data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

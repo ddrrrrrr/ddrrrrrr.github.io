@@ -1,0 +1,71 @@
+/* ¡Vamos! 西语消消乐 · 页面样式
+ * 设计语言：温润纸感 · 精致器物 —— 暖白纸底、系统字体、大面积留白、细线条。
+ * 画布只负责等比缩放，所有游戏内绘制（卡片/跑道/小人/遮罩）都在 game.js 的 Canvas 中完成。
+ */
+
+:root {
+  --bg: #F5F1E8;      /* 暖白纸底，与 game.js 的 C.BG 一致 */
+  --ink: #2A3642;     /* 深蓝灰正文 */
+  --muted: #8A8378;   /* 暖灰次要文字 */
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  /* 中文优先的系统字体栈，不依赖任何字体文件；英文自动回退到系统无衬线 */
+  font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC",
+               "Hiragino Sans GB", "Heiti SC", "SimHei",
+               system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  /* 页面四周也带一点暖色提亮，与画布内的径向提亮衔接，不出现生硬边框 */
+  background: radial-gradient(circle at 50% 28%, #FFFBF2 0%, rgba(245,241,232,0) 60%),
+              var(--bg);
+  background-repeat: no-repeat;
+}
+
+/* 舞台：限制最大宽度，窗口变窄时画布等比缩小，不会错位 */
+.stage {
+  width: 100%;
+  max-width: 1100px;
+  line-height: 0; /* 去掉 canvas 作为行内元素时的底部间隙 */
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1100 / 790; /* 锁定与游戏逻辑一致的宽高比 */
+  background: #FFFDFA;      /* 首帧之前的底色，随即被 JS 绘制覆盖 */
+  border-radius: 4px;
+  touch-action: manipulation; /* 触屏点击不触发双击缩放 */
+  cursor: pointer;
+}
+
+/* 底部小字说明，不属于游戏画面 */
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  user-select: none;
+}
+
+/* 小窗口：靠上对齐，避免因垂直居中导致内容被挤出视口 */
+@media (max-width: 720px) {
+  body { justify-content: flex-start; padding: 8px; }
+  .hint { font-size: 11px; }
+}
